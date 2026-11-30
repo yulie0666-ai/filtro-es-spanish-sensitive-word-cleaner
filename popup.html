@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Filtro ES</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="pop">
+  <div class="head">
+    <div class="logo">ES</div>
+    <div class="title">
+      <strong>Filtro ES</strong>
+      <small>西语敏感词清洗</small>
+    </div>
+    <span class="count" id="count">—</span>
+  </div>
+
+  <button class="act primary" id="sel">
+    <span class="k">清洗页面选中文本</span>
+    <span class="s">选中西语文案后，一键带入清洗台</span>
+  </button>
+  <button class="act" id="clip">
+    <span class="k">清洗剪贴板内容</span>
+    <span class="s">刚从 Excel / 后台上复制的文案</span>
+  </button>
+  <button class="act" id="open">
+    <span class="k">打开批量工作台</span>
+    <span class="s">多条目、词库编辑、CSV 导出</span>
+  </button>
+
+  <div class="tip">也可以直接在网页上右键 → 「Filtro ES」。</div>
+  <div class="msg" id="msg"></div>
+</div>
+<script src="lexicon.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Filtro ES · 西语敏感词清洗器",
+  "version": "1.0.0",
+  "description": "一键清洗西语商品文案中的违规敏感词。内置 SHEIN / Amazon ES 常见禁用词库，支持高亮标注、智能替换、自定义词表导入与 CSV 导出。",
+  "permissions": ["contextMenus", "storage", "scripting", "activeTab", "clipboardRead", "clipboardWrite"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Filtro ES · 西语敏感词清洗" },
+  "options_page": "tool.html"
+}

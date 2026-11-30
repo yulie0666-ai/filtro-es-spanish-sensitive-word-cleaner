@@ -1,0 +1,26 @@
+:root{
+  --bg:#0e1014; --panel:#171b22; --line:#262c36;
+  --text:#e8e6e1; --dim:#9aa1ad; --gold:#c9a97a;
+}
+*{box-sizing:border-box}
+body{margin:0;width:338px;background:var(--bg);color:var(--text);
+  font:13px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.pop{padding:14px 14px 12px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#3a3226,#191c22);border:1px solid #3d3527;
+  color:#e0c49a;font-weight:700;font-size:12px;letter-spacing:1px}
+.title strong{display:block;font-size:14px;letter-spacing:.5px}
+.title small{color:var(--dim);font-size:11px}
+.count{margin-left:auto;font-size:11px;color:#e0c49a;border:1px solid #3a3328;
+  background:#191c22;padding:3px 9px;border-radius:999px}
+.act{width:100%;text-align:left;cursor:pointer;margin-bottom:8px;padding:10px 12px;
+  border-radius:11px;border:1px solid var(--line);background:#1b1f27;color:var(--text);
+  transition:.16s;display:block}
+.act:hover{background:#21262f;border-color:#3a4150}
+.act.primary{background:linear-gradient(135deg,#c9a97a,#a98a5d);border-color:#a98a5d;color:#191408}
+.act.primary:hover{filter:brightness(1.06)}
+.act .k{display:block;font-size:13px;font-weight:600}
+.act .s{display:block;font-size:11px;opacity:.7;margin-top:1px}
+.tip{font-size:11px;color:#6d7480;margin-top:6px;line-height:1.6}
+.msg{font-size:11.5px;color:#e0a35c;margin-top:8px;min-height:0}
