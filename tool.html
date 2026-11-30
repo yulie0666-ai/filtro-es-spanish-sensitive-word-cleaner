@@ -1,1 +1,122 @@
-DOCTYPE_html_placeholder
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Filtro ES · 西语敏感词清洗台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">ES</div>
+      <div>
+        <h1>Filtro ES</h1>
+        <p>西语商品文案敏感词清洗 · SHEIN / Amazon ES 通用规则</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="lexCount">词库 — 条</span>
+      <button class="btn ghost" id="btnSample">载入示例</button>
+      <button class="btn ghost" id="btnClear">清空</button>
+    </div>
+  </header>
+
+  <section class="kpi">
+    <div class="kpi-item"><span id="kL1">0</span><label>待处理条目</label></div>
+    <div class="kpi-item"><span id="kL2">0</span><label>命中敏感词</label></div>
+    <div class="kpi-item danger"><span id="kL3">0</span><label>含高危词条目</label></div>
+    <div class="kpi-item"><span id="kL4">0</span><label>涉及词种</label></div>
+  </section>
+
+  <main class="grid">
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>原始文案</h2>
+        <span class="hint" id="charCount">0 字符</span>
+      </div>
+      <textarea id="raw" spellcheck="false" placeholder="粘贴西语商品标题 / 卖点 / 详情描述，支持多条目批量（一行一条，或用空行分隔段落）"></textarea>
+      <div class="controls">
+        <label class="field">
+          <span>分隔方式</span>
+          <select id="split">
+            <option value="line">每行一条</option>
+            <option value="blank">空行分段</option>
+            <option value="single">整段作为一条</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>处理模式</span>
+          <select id="mode">
+            <option value="smart">智能替换（推荐）</option>
+            <option value="mark">仅标注（不改原文）</option>
+            <option value="delete">强力清洗（删除无建议词）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>风险阈值</span>
+          <select id="level">
+            <option value="1">全部提示（低危起）</option>
+            <option value="2">中危及以上</option>
+            <option value="3">仅高危</option>
+          </select>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="onlyHits">
+          <span>只显示有命中的条目</span>
+        </label>
+      </div>
+      <div class="controls foot">
+        <button class="btn primary" id="btnRun">开始清洗</button>
+        <button class="btn ghost" id="btnPaste">读剪贴板</button>
+        <span class="hint">输入变化后自动刷新结果</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>清洗结果</h2>
+        <div class="out-actions">
+          <button class="btn ghost sm" id="btnCopyAll">复制全部</button>
+          <button class="btn ghost sm" id="btnCsv">导出 CSV</button>
+          <button class="btn ghost sm" id="btnTxt">导出 TXT</button>
+        </div>
+      </div>
+      <div class="results" id="results"></div>
+    </section>
+  </main>
+
+  <section class="panel lex-panel">
+    <div class="panel-head">
+      <h2>词库管理 <span class="hint" id="lexMeta">内置词库</span></h2>
+      <div class="out-actions">
+        <input type="search" id="lexSearch" class="search" placeholder="搜索词条 / 分类">
+        <button class="btn ghost sm" id="btnAddWord">新增词条</button>
+        <label class="btn ghost sm" for="lexFile">导入 CSV</label>
+        <input type="file" id="lexFile" accept=".csv,.txt" hidden>
+        <button class="btn ghost sm" id="btnLexCsv">导出词库</button>
+        <button class="btn ghost sm" id="btnReset">恢复默认</button>
+      </div>
+    </div>
+    <div class="lex-table-wrap">
+      <table class="lex-table">
+        <thead>
+          <tr><th style="width:32%">词条</th><th style="width:22%">分类</th><th style="width:10%">等级</th><th style="width:28%">建议替换（留空=删除）</th><th style="width:8%"></th></tr>
+        </thead>
+        <tbody id="lexBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    词库仅覆盖常见合规风险点，最终文案请结合平台最新规则与商品实际事实复核。自定义词库保存在本机浏览器中。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="lexicon.js"></script>
+<script src="engine.js"></script>
+<script src="tool.js"></script>
+</body>
+</html>
