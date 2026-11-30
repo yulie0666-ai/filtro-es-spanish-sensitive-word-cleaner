@@ -75,6 +75,9 @@ select:focus,.search:focus{outline:none;border-color:var(--gold)}
 .card.ok{border-left:3px solid #2f5a3f}
 .card-top{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
 .idx{font-size:11px;color:var(--dim);font-family:ui-monospace,monospace}
+.idx.gold{color:var(--gold-2)}
+.idx.red{color:var(--red)}
+.idx.amber{color:var(--amber)}
 .chips{display:flex;gap:5px;flex-wrap:wrap;flex:1}
 .chip{font-size:11px;padding:2px 8px;border-radius:999px;background:#1e242d;border:1px solid #2c3441;color:#cfd6e0}
 .chip.c3{border-color:#5a3232;background:#241717;color:#f0b3b3}
